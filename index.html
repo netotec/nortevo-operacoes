@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Nortevo Operações</title>
+<link rel="icon" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;background:#000;color:#f5f1e8;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:16px}
+img{border-radius:36px;width:120px;height:120px}
+a{color:#d9ab6a;font-weight:700}
+</style>
+</head>
+<body>
+<img src="icone-180.png" alt="Nortevo">
+<p id="aviso">O app ainda não foi publicado.</p>
+<script>
+/* Endereço do app publicado, terminado em /exec. */
+var DESTINO = '';
+if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(DESTINO)) {
+  document.getElementById('aviso').innerHTML = '<a href="' + DESTINO + '">Abrir o Nortevo Operações</a>';
+  location.replace(DESTINO);
+}
+</script>
+</body>
+</html>
