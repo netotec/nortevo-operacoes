@@ -19,7 +19,7 @@ a{color:#d9ab6a;font-weight:700}
 <p id="aviso">O app ainda não foi publicado.</p>
 <script>
 /* Endereço do app publicado, terminado em /exec. */
-var DESTINO = '';
+var DESTINO = 'https://script.google.com/macros/s/AKfycbw1nf3pc6-Qf5QDsTaczY5PIsnHZpOH1BqKPSi58yL-Y1tCqEA4RiTGJO4_Qb62HNcF/exec';
 if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(DESTINO)) {
   document.getElementById('aviso').innerHTML = '<a href="' + DESTINO + '">Abrir o Nortevo Operações</a>';
   location.replace(DESTINO);
