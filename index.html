@@ -4,25 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Nortevo Operações</title>
 <link rel="icon" href="icone-180.png">
 <link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;background:#000;color:#f5f1e8;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:16px}
-img{border-radius:36px;width:120px;height:120px}
-a{color:#d9ab6a;font-weight:700}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
 </style>
 </head>
 <body>
-<img src="icone-180.png" alt="Nortevo">
-<p id="aviso">O app ainda não foi publicado.</p>
+<iframe id="app" title="Nortevo Operações" allow="clipboard-write"></iframe>
 <script>
 /* Endereço do app publicado, terminado em /exec. */
 var DESTINO = 'https://script.google.com/macros/s/AKfycbw1nf3pc6-Qf5QDsTaczY5PIsnHZpOH1BqKPSi58yL-Y1tCqEA4RiTGJO4_Qb62HNcF/exec';
-if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(DESTINO)) {
-  document.getElementById('aviso').innerHTML = '<a href="' + DESTINO + '">Abrir o Nortevo Operações</a>';
-  location.replace(DESTINO);
+/* Só estes dados o app pode guardar no aparelho por meio desta página. */
+var CHAVES = ['nortevo-sessao', 'nortevo-rascunho', 'nortevo-lado'];
+var quadro = document.getElementById('app');
+
+/* Confirma que a mensagem veio de uma janela de dentro do quadro do app. */
+function doApp(janela) {
+  for (var i = 0; i < 5 && janela; i++) {
+    if (janela === quadro.contentWindow) return true;
+    if (janela === janela.parent) return false;
+    janela = janela.parent;
+  }
+  return false;
+}
+
+window.addEventListener('message', function (e) {
+  var m = e.data;
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !m || m.nortevo !== 1 || !doApp(e.source)) return;
+  try {
+    if (m.op === 'ler') {
+      var dados = {};
+      CHAVES.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) dados[k] = v; });
+      e.source.postMessage({ nortevo: 1, op: 'dados', dados: dados }, e.origin);
+    } else if (CHAVES.indexOf(m.chave) >= 0) {
+      if (typeof m.valor === 'string') localStorage.setItem(m.chave, m.valor);
+      else localStorage.removeItem(m.chave);
+    }
+  } catch (erro) {}
+});
+
+/* Não carrega o app se outro site exibir esta página dentro dele. */
+if (window.top === window) {
+  /* "credentialless": o navegador não envia as contas Google do aparelho para o app. */
+  quadro.setAttribute('credentialless', '');
+  quadro.src = DESTINO;
 }
 </script>
 </body>
